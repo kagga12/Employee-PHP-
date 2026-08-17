@@ -1,0 +1,503 @@
++----+-------------+------------------+--------------------+-------------+----------+
+| id | employee_id | name             | email              | password    | role     |
++----+-------------+------------------+--------------------+-------------+----------+
+|  1 |           1 | sara velpulaa    | sara1@hrms.com     | employee123 | employee |
+|  2 |           2 | Sara Johnson     | sara2@hrms.com     | employee123 | employee |
+|  3 |           3 | Rahul Sharma     | rahul3@hrms.com    | employee123 | employee |
+|  4 |           4 | Ananya Reddy     | ananya4@hrms.com   | employee123 | employee |
+|  5 |           5 | Arjun Kumar      | arjun5@hrms.com    | employee123 | employee |
+|  6 |           6 | Priya Patel      | priya6@hrms.com    | employee123 | employee |
+|  7 |           7 | Vikram Singh     | vikram7@hrms.com   | employee123 | employee |
+|  8 |           8 | Sneha Rao        | sneha8@hrms.com    | employee123 | employee |
+|  9 |           9 | Kiran Reddy      | kiran9@hrms.com    | employee123 | employee |
+| 10 |          10 | Divya Sharma     | divya10@hrms.com   | employee123 | employee |
+| 11 |          11 | Rohit Verma      | rohit11@hrms.com   | employee123 | employee |
+| 12 |          12 | Meghana Kumar    | meghana12@hrms.com | employee123 | employee |
+| 13 |          13 | Aditya Rao       | aditya13@hrms.com  | employee123 | employee |
+| 14 |          14 | Keerthi Naidu    | keerthi14@hrms.com | employee123 | employee |
+| 15 |          15 | Sanjay Patel     | sanjay15@hrms.com  | employee123 | employee |
+| 16 |          16 | Harini Reddy     | harini16@hrms.com  | employee123 | employee |
+| 32 |          17 | HR Administrator | hr@hrms.com        | hr123       | hr       |
++----+-------------+------------------+--------------------+-------------+----------+
+
+# Employee Profile Settings System
+
+## 1. Project Overview
+
+The **Employee Profile Settings System** is a PHP and MySQL-based web application that allows employees to manage and update their profile information securely.
+
+The system includes user authentication, employee dashboard, profile management, and logout functionality.
+
+---
+
+## 2. Technologies Used
+
+* **Frontend:** HTML5, CSS3, Bootstrap
+* **Backend:** PHP
+* **Database:** MySQL
+* **Server:** Apache (XAMPP)
+* **Database Connection:** MySQLi
+* **Version Control:** Git & GitHub
+
+---
+
+## 3. Project Structure
+
+
+employee-profile/
+│
+├── db.php
+├── login.php
+├── register.php
+├── dashboard.php
+├── profile.php
+├── logout.php
+├── index.php
+├── style.css
+│
+└── README.md
+
+
+> Additional files may be present depending on the features implemented in the project.
+
+
+
+## 4. Requirements
+
+Install the following software before running the project:
+
+1. XAMPP
+2. Apache Server
+3. MySQL
+4. Web Browser
+5. Git (optional, for GitHub)
+
+---
+
+## 5. Database Setup
+
+### Step 1: Start XAMPP
+
+Open XAMPP Control Panel and start:
+
+* Apache
+* MySQL
+
+### Step 2: Open phpMyAdmin
+
+Open:
+
+
+http://localhost/phpmyadmin
+
+
+### Step 3: Create Database
+
+Create a database named:
+
+
+employee_profile
+
+
+### Step 4: Create Required Tables
+
+Create the required user/employee table according to the SQL structure used by `db.php`.
+
+Example:
+
+sql:
+
+CREATE DATABASE employee_profile;
+
+USE employee_profile;
+
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(150) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL
+);
+
+
+---
+
+## 6. Database Configuration
+
+The database connection is handled through:
+
+
+db.php
+
+
+Typical local XAMPP configuration:
+
+
+Host: localhost
+Username: root
+Password: 
+Database: employee_profile
+Port: 3306
+
+
+> If your MySQL root account has a password, update `db.php` accordingly.
+
+
+## 7. Project Credentials
+
+### Local Database Credentials
+
+
+Database Host : localhost
+Database Name : employee_profile
+Database User : root
+Database Password : [YOUR_LOCAL_MYSQL_PASSWORD]
+
+
+### Test Employee Account
+
+
+Email    : employee@example.com
+Password : [YOUR_TEST_PASSWORD]
+Role     : Employee
+
+
+> Replace [YOUR_TEST_PASSWORD] with the actual password used in your local database.
+
+
+
+## 8. How to Run the Project
+
+### Step 1: Place Project in XAMPP
+
+Copy the project folder into:
+
+
+C:\xampp\htdocs\
+
+
+The final location should be:
+
+
+C:\xampp\htdocs\employee-profile\
+
+### Step 2: Start XAMPP
+
+Start:
+
+
+Apache
+MySQL
+
+
+### Step 3: Configure Database
+
+Open:
+
+
+http://localhost/phpmyadmin
+
+
+Create the database and required tables.
+
+### Step 4: Configure `db.php`
+
+Make sure the database details match your MySQL configuration.
+
+### Step 5: Open the Application
+
+Open:
+
+
+http://localhost/employee-profile/
+
+
+---
+
+# 9. Application Workflow
+
+## Employee Registration
+
+
+Open Application
+       ↓
+Register
+       ↓
+Enter Name
+       ↓
+Enter Email
+       ↓
+Enter Password
+       ↓
+Submit Registration
+       ↓
+User Account Created
+       ↓
+Login
+
+
+---
+
+## Employee Login
+
+
+Login Page
+    ↓
+Enter Email
+    ↓
+Enter Password
+    ↓
+Validate Credentials
+    ↓
+Successful Login
+    ↓
+Dashboard
+
+
+If the credentials are incorrect, an error message is displayed and the employee remains on the login page.
+
+---
+
+## Employee Dashboard
+
+After successful login, the employee is redirected to:
+
+
+dashboard.php
+
+
+The dashboard provides access to profile-related functionality.
+
+
+Dashboard
+   │
+   ├── View Profile
+   │
+   ├── Edit Profile
+   │
+   └── Logout
+
+
+---
+
+## Employee Profile
+
+The employee can open:
+
+
+profile.php
+
+
+The profile page allows the logged-in employee to view and update profile information.
+
+Typical workflow:
+
+
+Dashboard
+    ↓
+Profile
+    ↓
+View Employee Details
+    ↓
+Edit Details
+    ↓
+Submit
+    ↓
+Database Updated
+    ↓
+Updated Profile Displayed
+
+
+---
+
+## Logout Workflow
+
+When the employee clicks **Logout**:
+
+
+Dashboard
+    ↓
+Logout
+    ↓
+Session Destroyed
+    ↓
+Redirect to Login Page
+
+
+The user must log in again to access protected pages.
+
+---
+
+# 10. Authentication Flow
+
+The application uses PHP sessions for authentication.
+
+
+User Login
+    ↓
+PHP Validates Email & Password
+    ↓
+Credentials Correct?
+   / \
+ Yes  No
+  ↓    ↓
+Session Error
+Created
+  ↓
+Dashboard
+
+
+Protected pages check whether the user is logged in before displaying employee information.
+
+---
+
+# 11. Main Files
+
+### `db.php`
+
+Responsible for connecting PHP to the MySQL database.
+
+### `register.php`
+
+Handles new employee registration.
+
+### `login.php`
+
+Handles employee authentication.
+
+### `dashboard.php`
+
+Displays the employee dashboard after successful login.
+
+### `profile.php`
+
+Displays and updates employee profile information.
+
+### `logout.php`
+
+Destroys the active PHP session and logs the employee out.
+
+### `style.css`
+
+Contains custom styling for the application.
+
+---
+
+# 12. Security Features
+
+The project should follow basic security practices such as:
+
+* PHP session-based authentication
+* Password hashing using `password_hash()`
+* Password verification using `password_verify()`
+* Prepared SQL statements
+* Input validation
+* Session protection for restricted pages
+* Logout/session destruction
+* Unique email validation
+
+---
+
+# 13. Git & GitHub Workflow
+
+Initialize Git inside the project:
+
+bash
+git init
+
+
+Add project files:
+
+bash
+git add .
+
+
+Create the first commit:
+
+bash
+git commit -m "Initial employee profile project"
+
+
+Add GitHub repository:
+
+bash
+git remote add origin https://github.com/kagga12/Employee-PHP-.git
+
+
+Check remote:
+
+bash
+git remote -v
+
+
+Push the project:
+
+bash
+git branch -M main
+git push -u origin main
+
+
+---
+
+
+# 14. Complete System Workflow
+
+text
+                    EMPLOYEE PROFILE SYSTEM
+
+                              │
+                              ↓
+                         Registration
+                              │
+                              ↓
+                       Account Created
+                              │
+                              ↓
+                            Login
+                              │
+                    ┌─────────┴─────────┐
+                    ↓                   ↓
+              Valid Credentials    Invalid Credentials
+                    ↓                   ↓
+                Dashboard          Error Message
+                    │
+          ┌─────────┴─────────┐
+          ↓                   ↓
+      View Profile        Edit Profile
+          │                   │
+          │                   ↓
+          │              Update Database
+          │                   │
+          └─────────┬─────────┘
+                    ↓
+                 Logout
+                    ↓
+              Session Destroyed
+                    ↓
+                Login Page
+
+
+---
+
+# 15. Project Purpose
+
+The main purpose of this project is to provide a simple employee profile management system where authenticated employees can securely access and update their personal profile information.
+
+The project demonstrates:
+
+* PHP backend development
+* MySQL database integration
+* CRUD operations
+* User authentication
+* Session management
+* Form handling
+* Git/GitHub version control
+* Basic web application security
+
+---
+
+## 16. Author
+
+**Project:** Employee Profile Settings System
+**Technology:** PHP + MySQL
+**Server:** XAMPP
+**Repository:** Employee-PHP-
